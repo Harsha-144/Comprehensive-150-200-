@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprehensive(150-200)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    .question-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .submit-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .submit-btn:hover {
+      background: #1e7e34;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Comprehensive(150-200)</h1>
+    <div id="quiz"></div>
+    <button class="submit-btn" onclick="checkAll()">Submit Answers</button>
+    <div id="summary" class="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+  {
+    "qNo": 1,
+    "q": "____ environment is considered as strategic.",
+    "options": ["Partial", "Stochastic", "Deterministic", "Rational"],
+    "answer": 2
+  },
+  {
+    "qNo": 2,
+    "q": "____ is not an application of AI.",
+    "options": ["Database Management System", "Digital Assistants", "Natural language processing", "Computer Vision"],
+    "answer": 0
+  },
+  {
+    "qNo": 3,
+    "q": "_____ is quite a challenge in English Language Processing.",
+    "options": ["Handling Part-of-Speech tagging", "Tokenising sentences", "Tokenising words", "Handling sarcasm"],
+    "answer": 3
+  },
+  {
+    "qNo": 4,
+    "q": "______ measures the impurity in data.",
+    "options": ["Information Gain", "Cluster Index", "Entropy", "Probability"],
+    "answer": 2
+  },
+  {
+    "qNo": 5,
+    "q": "_________ is the branch logic that provides decision-making capabilities in the control unit:",
+    "options": ["Unconditional transfer", "Controlled transfer", "Conditional transfer", "Logical transfer"],
+    "answer": 2
+  },
+  {
+    "qNo": 6,
+    "q": "_________ is the machine learning algorithms that can be used with labelled data.",
+    "options": ["Regression algorithms", "Clustering algorithms", "Association algorithms", "Instance Based algorithms"],
+    "answer": 0
+  },
+  {
+    "qNo": 7,
+    "q": "_________ is/are the well-known Expert System/s for medical diagnosis systems.",
+    "options": ["Mycin", "Caduceus", "Dendral", "SmhPal"],
+    "answer": 0
+  },
+  {
+    "qNo": 8,
+    "q": "___________ determines the direction in which particular service requests may be initiated and allowed to flow through the firewall.",
+    "options": ["Service control", "Direction control", "User control", "Behaviour control"],
+    "answer": 1
+  },
+  {
+    "qNo": 9,
+    "q": "___________ displays a relationship between two or three or many variables in a two-dimensional image.",
+    "options": ["Heatmap", "Bar chart", "Histogram", "Pie chart"],
+    "answer": 0
+  },
+  {
+    "qNo": 10,
+    "q": "____________ is an agile software development approach.",
+    "options": ["Extreme programming", "Quality function deployment", "PSPEC", "Unified process"],
+    "answer": 0
+  },
+  {
+    "qNo": 11,
+    "q": "_____________ allows attackers to infer the data present in a database system even when the system is sufficiently secure to not display any erroneous information back to the attacker.",
+    "options": ["Tautology", "Blind SQL injection", "Piggybacked queries", "Illegal/logically incorrect queries"],
+    "answer": 1
+  },
+  {
+    "qNo": 12,
+    "q": "_____________ refers to vulnerabilities in application, utility, or operating system code.",
+    "options": ["Network attack surface", "Intruder attack surface", "Human attack surface", "Software attack surface"],
+    "answer": 3
+  },
+  {
+    "qNo": 13,
+    "q": "_____________ is not the unary operator.",
+    "options": ["Union", "Intersection", "Set Difference", "Minus"],
+    "answer": 0
+  },
+  {
+    "qNo": 14,
+    "q": "______________ is a circumstance or event that may result in an authorized entity receiving false data and believing it to be true.",
+    "options": ["Deception", "Unauthorized Disclosure", "Disruption", "Usurpation"],
+    "answer": 1
+  },
+  {
+    "qNo": 15,
+    "q": "______________ is an encryption operation where the influence of one plaintext symbol is spread over many ciphertext symbols with the goal of hiding statistical properties of the plaintext.",
+    "options": ["Confusion", "Jumble", "Misperception", "Diffusion"],
+    "answer": 3
+  },
+  {
+    "qNo": 16,
+    "q": "____________________ limits the information system access to authorized users, processes acting on behalf of authorized users, or devices and to the types of transactions and functions that authorized users are permitted to exercise.",
+    "options": ["Access Control", "Systems and Services Acquisition", "System and Communications Protection", "System and Information Integrity"],
+    "answer": 0
+  },
+  {
+    "qNo": 17,
+    "q": "A computer has 6 tape drives, with n processes competing for them. Each process may need 2 drives. The maximum value of n for which the system is guaranteed to be deadlock free is:",
+    "options": ["2", "3", "4", "5"],
+    "answer": 3
+  },
+  {
+    "qNo": 18,
+    "q": "A counting semaphore has a value of 8 at any given time of computation. On this semaphore, 15 P operations and 20 V operations were completed. The semaphore's resulting value is:",
+    "options": ["42", "2", "13", "3"],
+    "answer": 1
+  },
+  {
+    "qNo": 19,
+    "q": "A process has been allocated 3 page frames. The process makes the reference string: 1, 2, 1, 3, 7, 4, 5, 6, 3, 1. If optimal page replacement policy is used, how many page faults occur?",
+    "options": ["7", "8", "9", "10"],
+    "answer": 0
+  },
+  {
+    "qNo": 20,
+    "q": "A ________ is a structured representation of data.",
+    "options": ["Function", "Database Table", "Data base record", "Data Frame"],
+    "answer": 3
+  },
+  {
+    "qNo": 21,
+    "q": "A _________ is used to demonstrate, on a purely syntactic basis, that one formula is a logical consequence of another formula.",
+    "options": ["Deductive Systems", "Inductive Systems", "Reasoning with Knowledge Based Systems", "Search Based Systems"],
+    "answer": 0
+  },
+  {
+    "qNo": 22,
+    "q": "A _______________ applies a set of rules to each incoming and outgoing IP packet and then forwards or discards the packet.",
+    "options": ["Stateful inspection firewall", "Application proxy firewall", "Packet filtering firewall", "Circuit-level proxy firewall"],
+    "answer": 2
+  },
+  {
+    "qNo": 23,
+    "q": "A _____ is a round trip path along n edges of G that visits every vertex once and return to its starting position.",
+    "options": ["Minimum Spanning Tree", "Travelling salesman problem", "Multistage graph", "Hamiltonian Circuit"],
+    "answer": 3
+  },
+  {
+    "qNo": 24,
+    "q": "A BCNF is :",
+    "options": [
+      "loss less join and dependency preserving",
+      "loss less join but not dependency preserving",
+      "not loss less join but dependency preserving",
+      "dependency preserving"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 25,
+    "q": "A course instructor correlates attendance with exam scores and finds students with >90% marks also had >75% attendance. What type of analytics is she doing?",
+    "options": ["Descriptive Analytics", "Diagnostic Analytics", "Predictive Analytics", "Prescriptive Analytics"],
+    "answer": 1
+  },
+  {
+    "qNo": 26,
+    "q": "A diagnostic test has 99% accuracy and 60% of all people have Covid-19. If a patient tests positive, what is the probability they actually have the disease?",
+    "options": ["0.996", "0.544", "0.999", "0.993"],
+    "answer": 3
+  },
+  {
+    "qNo": 27,
+    "q": "A finite automata that will accept only string X of length n will have _________ many states.",
+    "options": ["n", "n/2", "n+1", "infinite"],
+    "answer": 2
+  },
+  {
+    "qNo": 28,
+    "q": "A functional dependency between two or more non-key attributes is called -------------------",
+    "options": ["Partial dependency", "Join dependency", "Transitive dependency", "Trivial dependency"],
+    "answer": 2
+  },
+  {
+    "qNo": 29,
+    "q": "A graphical representation of a data set is referred to as a ______.",
+    "options": ["Visualization", "Data Set", "Investigative Cycle", "Data formatting"],
+    "answer": 0
+  },
+  {
+    "qNo": 30,
+    "q": "A Hybrid Bayesian network contains ______.",
+    "options": [
+      "Both discrete and continuous variables",
+      "Only Discrete variables",
+      "Both Discrete and Discontinuous variable",
+      "Continuous variable only"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 31,
+    "q": "A language is represented by a regular expression (a)*(a+ba). Which string does not belong to this regular set?",
+    "options": ["aaa", "Aba", "ababa", "aa"],
+    "answer": 2
+  },
+  {
+    "qNo": 32,
+    "q": "A linear list in which insertions to and deletions from are made either end of the structure is a",
+    "options": ["Circular queue", "Priority queue", "Stack", "Dequeue"],
+    "answer": 3
+  },
+  {
+    "qNo": 33,
+    "q": "A machine language instruction format consists of",
+    "options": ["op-code field & operand field", "only operand field", "only op-code field", "only register field"],
+    "answer": 0
+  },
+  {
+    "qNo": 34,
+    "q": "A minimum state DFA accepting the language L={w|w belongs {0,1}*} number of 0s and 1s in w are divisible by 3 and 5, respectively} has",
+    "options": ["15 states", "7 states", "9 states", "8 states"],
+    "answer": 0
+  },
+  {
+    "qNo": 35,
+    "q": "A NFA converted to DFA has more than one final state.",
+    "options": ["True", "False", "may be true", "always true"],
+    "answer": 1
+  },
+  {
+    "qNo": 36,
+    "q": "A plan that describes how to take actions in levels of increasing refinement and specificity is ____________",
+    "options": ["Problem solving", "Planning", "Non-hierarchical plan", "Hierarchical plan"],
+    "answer": 3
+  },
+  {
+    "qNo": 37,
+    "q": "A production rule consists of ____________",
+    "options": ["A set of Rule", "A sequence of steps", "Set of Rule & sequence of steps", "Arbitrary representation to problem"],
+    "answer": 2
+  },
+  {
+    "qNo": 38,
+    "q": "A program P calls two subprograms P1 and P2. The P1 can fail 50% times and P2 can fail 40% times. The program P can fail:",
+    "options": ["50%", "70%", "60%", "10%"],
+    "answer": 1
+  },
+  {
+    "qNo": 39,
+    "q": "A program P reads in 1000 integers in the range [0, 100] representing scores of 500 students. It prints frequency of each score above 50. Best way to store frequencies?",
+    "options": ["A dynamically allocated array of 550 numbers", "an array of 500 numbers", "an array of 50 numbers", "an array of 100 numbers"],
+    "answer": 2
+  },
+  {
+    "qNo": 40,
+    "q": "A queue is implemented using an array such that ENQUEUE and DEQUEUE operations are performed efficiently. Which one is CORRECT?",
+    "options": [
+      "Both operations can be performed in O(n) time",
+      "Both operations can be performed in O(1) time",
+      "ENQUEUE O(1), DEQUEUE O(n)",
+      "ENQUEUE O(n), DEQUEUE O(1)"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 41,
+    "q": "A randomized algorithm uses random bits as input in order to achieve a _____________ good performance over all possible choice of random bits.",
+    "options": ["worst case", "best case", "average case", "Average and best"],
+    "answer": 2
+  },
+  {
+    "qNo": 42,
+    "q": "A recursive function is defined as follows: If the value of h(4) is 88 then the value of k is:",
+    "options": ["2", "0", "1", "-1"],
+    "answer": 0
+  },
+  {
+    "qNo": 43,
+    "q": "A regression model in which more than one independent variable is used to predict the dependent variable is called ______.",
+    "options": ["Simple linear regression model", "Multiple regression model", "Independent model", "Association model"],
+    "answer": 1
+  },
+  {
+    "qNo": 44,
+    "q": "A relation empdt1 is defined with attributes Empdata (empcode, name, street, city, state, pincode). For any pincode, there is only one city and state. Also, for given street, city and state, there is just one pincode. In normalization terms, Empdata is a relation in",
+    "options": ["1 NF only", "2 NF and hence also in 1 NF", "3NF and hence also in 2NF and 1NF", "BCNF and hence also in 3NF, 2NF and 1NF"],
+    "answer": 0
+  },
+  {
+    "qNo": 45,
+    "q": "A researcher has developed a new ITS, which teaches calculus to 12th students. To check effectiveness, the researcher can select:",
+    "options": [
+      "Data collected from the students using the ITS in a given class only",
+      "Data was collected from all previous studies.",
+      "Data collected from previous studies belonging to the class of calculus",
+      "Data collected from a physics ITS can also use because they are science subject"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 46,
+    "q": "A search algorithm takes _________ as an input and returns ________ as an output.",
+    "options": ["Problem, solution", "Solution, problem", "Input, output", "Parameters, sequence of actions"],
+    "answer": 0
+  },
+  {
+    "qNo": 47,
+    "q": "A simple approach that is efficient when it works, but does not always work, is",
+    "options": ["divide-and-conquer", "brute-force", "Greedy", "dynamic programming"],
+    "answer": 2
+  },
+  {
+    "qNo": 48,
+    "q": "A singly circular linked list with a header pointing to the last node",
+    "options": ["queue", "array", "linked list", "stack"],
+    "answer": 2
+  },
+  {
+    "qNo": 49,
+    "q": "A software requirement specification (SRS) document must avoid which among following:",
+    "options": ["Design modification", "User interface issues", "Interface with third party software", "Non-functional requirements"],
+    "answer": 0
+  },
+  {
+    "qNo": 50,
+    "q": "A space found in a library that is designed around the social construction of knowledge is",
+    "options": ["Digital Universe", "Information Commons", "Source of Data", "Data"],
+    "answer": 1
+  },
+  {
+    "qNo": 51,
+    "q": "A table is in the ………………….. if only candidate keys are the determinants.",
+    "options": ["BCNF", "Fourth Normal Form", "Fifth Normal Form", "Third Normal Form"],
+    "answer": 0
+  },
+  {
+    "qNo": 52,
+    "q": "A*-A+ =",
+    "options": ["epsilon", "A", "A*", "A+"],
+    "answer": 1
+  },
+  {
+    "qNo": 53,
+    "q": "According to the ISO-9126 Standard Quality Model, match the attributes given in List-I with their definitions in List-II.",
+    "options": [
+      "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+      "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+      "(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)",
+      "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 54,
+    "q": "According to the shape of the data, if mean = median = mode, the shape of the distribution is _____________",
+    "options": ["Symmetric", "Asymmetric", "Equal", "Not equal"],
+    "answer": 0
+  },
+  {
+    "qNo": 55,
+    "q": "Adaptive maintenance is a maintenance which __________.",
+    "options": [
+      "correct errors that were not discovered till testing phase",
+      "is carried out to port the existing software to a new environment.",
+      "improves the system performance",
+      "both b and c"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 56,
+    "q": "Admissibility of the heuristic function is _____.",
+    "options": [
+      "Heuristic value >= optimal cost to reach goal",
+      "Heuristic value <= optimal cost to reach goal",
+      "Optimal cost <= Heuristic value",
+      "Optimal cost = heuristic value"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 57,
+    "q": "Adversarial search problems uses",
+    "options": [
+      "Competitive Environment",
+      "Cooperative Environment",
+      "Neither Competitive nor Cooperative Environment",
+      "Only Competitive and Cooperative Environment"
+    ],
+    "answer": 0
+  },
+  {
+    "qNo": 58,
+    "q": "Amazon S3 stores data as objects within resources called ?",
+    "options": ["Auto Scaling", "EC2 Instances", "Buckets", "Amazon RDS"],
+    "answer": 2
+  },
+  {
+    "qNo": 59,
+    "q": "An attempt to learn or make use of information from the system that does not affect system resources is known as _____________",
+    "options": ["Active attack", "Passive attack", "Actor attack", "Dynamic attack"],
+    "answer": 1
+  },
+  {
+    "qNo": 60,
+    "q": "An operating system has three user processes, each of which requires two X units of resources. The smallest number of X units required to ensure that no deadlocks occur is",
+    "options": ["3", "4", "5", "6"],
+    "answer": 2
+  },
+  {
+    "qNo": 61,
+    "q": "An _________ uses the same communication channel for injecting SQL code and retrieving results",
+    "options": ["inband attack", "inferential attack", "out-of-band attack", "out-of-channel attack"],
+    "answer": 0
+  },
+  {
+    "qNo": 62,
+    "q": "An AI system developed by Daniel Bobrow to read and solve algebra word problems",
+    "options": ["SHRDLU", "SIMD", "BACON", "STUDENT"],
+    "answer": 3
+  },
+  {
+    "qNo": 63,
+    "q": "An AI technique that allows computers to understand associations and relationships between objects and events is called _____.",
+    "options": ["Cognitive Science", "Relative Symbolism", "Pattern Matching", "Machine Learning"],
+    "answer": 2
+  },
+  {
+    "qNo": 64,
+    "q": "An algorithm A is admissible if ___________",
+    "options": [
+      "It is not guaranteed to return an optimal solution when one exists",
+      "It is guaranteed to return an optimal solution when one exists",
+      "It returns more solutions, but not an optimal one",
+      "It guarantees to return more optimal solutions"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 65,
+    "q": "An entity set which does not have enough attributes to form a Primary key is",
+    "options": ["Strong entity set", "Weak entity set", "Weak relationship set", "Strong relationship set"],
+    "answer": 1
+  },
+  {
+    "qNo": 66,
+    "q": "An entity type whose existence is depend on another entity type is called",
+    "options": ["Strong Entity Set", "Weak Entity Set", "Derived Attribute", "Primary key"],
+    "answer": 1
+  },
+  {
+    "qNo": 67,
+    "q": "An inference in backward chaining and forward chaining is, respectively, from ____.",
+    "options": [
+      "a set of facts to a new fact, a goal to a set of subgoals",
+      "a set of subgoals to a goal, a set of facts to new fact",
+      "a goal to a set of subgoals, a set of facts to a new fact",
+      "a set of facts to a new fact, a set of subgoals to a goal"
+    ],
+    "answer": 2
+  },
+  {
+    "qNo": 68,
+    "q": "An instruction pipeline can be implemented by means of",
+    "options": ["LIFO buffer", "FIFO buffer", "Stack", "QUEUE"],
+    "answer": 1
+  },
+  {
+    "qNo": 69,
+    "q": "Approximation algorithm are best applied to ________",
+    "options": ["Optimization", "Maximization", "Minimization", "Decision"],
+    "answer": 0
+  },
+  {
+    "qNo": 70,
+    "q": "Approximation algorithm provide __________ solution",
+    "options": ["Optimal", "Decision", "Near-Optimal", "all of these"],
+    "answer": 2
+  },
+  {
+    "qNo": 71,
+    "q": "Arrange the following levels of Data abstraction from the highest level to lowest level (Logical, View, Physical)",
+    "options": [
+      "Physical, Logical, View",
+      "View, Logical, Physical",
+      "View, Physical, Logical",
+      "Physical, View, Logical"
+    ],
+    "answer": 1
+  },
+  {
+    "qNo": 72,
+    "q": "Arrange the following sentences in the correct order of sequence with respect to its data processing stages: a. Analyze data b. Pre-process data c. Collect data d. Get approval from Ethics Committee to conduct research and collect data e. Get participants consent",
+    "options": ["d, e, c, b, a", "e, d, c, b, a", "d, c, e, b, a", "c, d, e, b, a"],
+    "answer": 2
+  },
+  {
+    "qNo": 73,
+    "q": "As the number of training examples goes to infinity, your model trained on that data will have:",
+    "options": ["Lower variance", "Higher variance", "No change in variance", "Cannot be predicted"],
+    "answer": 0
+  },
+  {
+    "qNo": 74,
+    "q": "Assume a system has 9 identical resources and x processes competing for them. Each process can request at most 3 resources. What is the maximum value of x at which the system will not deadlock?",
+    "options": ["5", "4", "3", "6"],
+    "answer": 2
+  },
+  {
+    "qNo": 75,
+    "q": "Assume we perform a known-plaintext attack against Data Encryption Standard with one pair of plaintext and ciphertext. How many keys do we have to test in a worst-case scenario if we apply an exhaustive key search in a straightforward way?",
+    "options": ["2^55", "2^54", "2^52", "2^56"],
+    "answer": 3
+  },
+  {
+    "qNo": 76,
+    "q": "Assume we perform a known-plaintext attack against Data Encryption Standard with one pair of plaintext and ciphertext. How many keys do we have to test in an average-case scenario if we apply an exhaustive key search in a straightforward way?",
+    "options": ["2^55", "2^56", "2^57", "2^58"],
+    "answer": 0
+  },
+  {
+    "qNo": 77,
+    "q": "Assume that a main memory with only 4 pages, each of 16 bytes, is initially empty. The CPU generates the following sequence of virtual addresses and uses the Least Recently Used (LRU) page replacement policy. 0, 4, 8, 20, 24, 36, 44, 12, 68, 72, 80, 84, 28, 32, 88, 92. How many page faults does this sequence cause? What are the page numbers of the pages present in the main memory at the end of the sequence?",
+    "options": ["6 and 1, 2, 3, 4", "7 and 1, 2, 4, 5", "8 and 1, 2, 4, 5", "9 and 1, 2, 3, 5"],
+    "answer": 1
+  },
+  {
+    "qNo": 78,
+    "q": "Assume the array implementation of a circular queue. Which of the following conditions holds when there is only one element in the queue?",
+    "options": ["front = rear = null", "front = rear != null", "front = rear + 1", "front = rear - 1"],
+    "answer": 1
+  },
+  {
+    "qNo": 79,
+    "q": "Assume we have two data tables P and Q. Which of the following operations will return all records that are common to both P and Q?",
+    "options": ["LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN", "INNER JOIN"],
+    "answer": 3
+  },
+  {
+    "qNo": 80,
+    "q": "Assuming a pre flow was considered in which max flow algorithm?",
+    "options": ["Simplex", "Ford Fulkerson", "Edmonds-karp", "Push-relabel"],
+    "answer": 3
+  },
+  {
+  "qNo": 81,
+  "q": "Assuming the current disk cylinder to be 49 and the sequence for the cylinders to be 2, 34, 48, 63, 51, 10, 3, 21, 54, 15, 64 and 81. Find the sequences of servicing using the Shortest Seek Time First (SSTF) disk schedule algorithm.",
+  "options": [
+    "51, 48, 54, 63, 64, 81, 34, 21, 15, 10, 3, 2",
+    "48, 51, 54, 63, 64, 81, 34, 21, 15, 10, 3, 2",
+    "48, 51, 54, 63, 64, 81, 2, 3, 10, 15, 21, 34",
+    "2, 3, 10, 15, 21, 34, 48, 51, 54, 63, 64, 81"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 82,
+  "q": "baa*c denotes the set",
+  "options": [
+    "{b^na^mc^p|n,m,p>=1}",
+    "{ba^nc|n>=0}",
+    "{ba^nc|n>=1}",
+    "{w|w is a string of a,b,c}"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 83,
+  "q": "Blind Search can be used for which of the following situations?",
+  "options": [
+    "Real-life simulation",
+    "Small search space",
+    "Advanced game theory",
+    "Large search space"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 84,
+  "q": "Can a DFSA simulate a NFSA?",
+  "options": [
+    "No",
+    "Yes",
+    "Sometimes",
+    "Depends on NFA"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 85,
+  "q": "Choose the correct option according to the given statements regarding Risk Management.\nStatement 1: A risk is a potential problem- it might happen, it might not.\nStatement 2: Managers, software engineers, and customers participate in Risk Analysis and Management.\nStatement 3: Only Managers participate in Risk Analysis and Management.",
+  "options": [
+    "Statement 1 and 2 are correct",
+    "Only statement 1 is correct",
+    "Only statement 3 is correct",
+    "Statement 1 and 3 are correct"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 86,
+  "q": "Choose the equivalent prefix form of the following expression (a+ (b−c)) ∗ ((d−e)/(f + g − h))",
+  "options": [
+    "* + a - bc/ - de - +f gh",
+    "* + a - bc - /de - +fgh",
+    "* + a - bc/ - ed + -fgh",
+    "* + ab - c/ - ed + -fgh"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 87,
+  "q": "Choose the false statement about third party API from the following.",
+  "options": [
+    "Fewer Cost",
+    "Noneedto build application from scratch",
+    "Appdeveloper to change third party API as per business requirement",
+    "Noneedto maintain"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 88,
+  "q": "Choose the incorrect statement with respect to Non-Functional Requirement (NFR).",
+  "options": [
+    "Product-oriented Approach– Focus on system (or software) quality",
+    "Process-oriented Approach– Focus on how NFRs can be used in the design process",
+    "Quantitative Approach– Find measurable scales for the functionality attributes",
+    "Qualitative Approach– Study various relationships between quality goals"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 89,
+  "q": "Choose the false statement in regard to visualization techniques",
+  "options": [
+    "Bar charts and stacked bar charts can be used for comparison.",
+    "Histogram and box plots can be used to show distribution.",
+    "A scatter plot can show a correlation.",
+    "Pie chart and area charts can show distribution."
+  ],
+  "answer": 3
+},
+{
+  "qNo": 90,
+  "q": "CII, UTF-8, UTF-16 etc., are _____",
+  "options": [
+    "Class Encodings",
+    "Function Encodings",
+    "Character Encodings",
+    "Member Encodings"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 91,
+  "q": "Circular queue is superior to linear queue in\n(I) Efficiency of implementation\n(II) Effective space utilization\nPick the correct choice",
+  "options": [
+    "Only I is true",
+    "Only II is true",
+    "Both I and II are true",
+    "Both I and II are false"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 92,
+  "q": "Cloud computing is a concept that involves pooling physical resources and offering them as--------- resource?",
+  "options": [
+    "Cloud",
+    "Real",
+    "Virtual",
+    "Service"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 93,
+  "q": "Consider a business organization with 120 employees. A new security policy demands encrypted message exchange with a symmetric cipher. How many keys are required, if you are to ensure a secret communication for every possible pair of communicating parties?",
+  "options": [
+    "7140 key pairs",
+    "120 key pairs",
+    "240 key pairs",
+    "60 key pairs"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 94,
+  "q": "Consider three processes (process id 0,1,2 respectively) with computing bursts time units of 3,4 and 7 respectively. All processes arrive at the same time. Consider the scheduling algorithm with the longest remaining time first (LRTF). In LRTF ties are broken by giving priority to the process with the lowest process id. What is the average waiting time for the three processes?",
+  "options": [
+    "7.33",
+    "13",
+    "8.33",
+    "12"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 95,
+  "q": "Consider three processes with process ID 1,2,and 3 and computing burst time units of 2,4,and 8 respectively. Every process arrives at the same time. Consider the scheduling algorithm in the order of the longest remaining time first (LRTF). If there is a tie in LRTF, we will prioritize the process with the highest process ID. What is the waiting time of P1, P2 and P3 respectively?",
+  "options": [
+    "9,9 and 7",
+    "6,9 and 7",
+    "12,9 and 4",
+    "12,7 and 9"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 96,
+  "q": "Consider a data frame with the header 'station, city, country, Predictor_Name, temp'. Choose the function to calculate the mean of the Predictor_Name attribute.",
+  "options": [
+    "mean(df)",
+    "mean(Predictor_Name)",
+    "mean(df$Predictor_Name)",
+    "average(df$Predictor_Name)"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 97,
+  "q": "Consider a relation R(ABCD). Which of the following query is not correct?",
+  "options": [
+    "Select A from R;",
+    "Select A, COUNT(*) from R;",
+    "Select A,C,COUNT(*) from R GROUP BY A,C;",
+    "Select C,COUNT(*) from R GROUP BY C;"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 98,
+  "q": "Consider a relation scheme R=(A,B,C,D,E,H) on which the following functional dependencies hold: {A→B, BC→D, E→C, D→A}. What are the candidate keys of R?",
+  "options": [
+    "AB,BC",
+    "AC,AE,DA",
+    "AEH,BEH,DEH",
+    "AEC,BED,DEH"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 99,
+  "q": "Consider a schema R(ABCD) and functional dependencies F={A→B,C→D}. Then the decomposition of R into R1(AB) and R2(CD) is________.",
+  "options": [
+    "Dependency preserving and lossless joins",
+    "Dependency preserving but not lossless join",
+    "Lossless join but not dependency preserving",
+    "Neither dependency preserving nor lossless join"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 100,
+  "q": "Consider a single dimension array A of size n with indices 1,2,…,n that houses two stacks. Stack A is filled from index 1 towards right and stack B is filled from index n towards left. If nA is the number of elements in stack A and nB is the number of elements in stack B, then overflow occurs when a PUSH operation is performed on either stack and",
+  "options": [
+    "nA = nB",
+    "nA = nB = n",
+    "nA + nB = n",
+    "nA + nB ≥ n"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 101,
+  "q": "Consider a standard circular queue, q whose size is 11 with elements q[0], q[1], q[2], …, q[10]. The front and rear pointers are initialized to point at q[2]. In which position will the next element be added?",
+  "options": [
+    "q[1]",
+    "q[0]",
+    "q[9]",
+    "q[10]"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 102,
+  "q": "Consider a Student table with schema Student(Regno, Name, DOB, ContactNo) and Regno as the primary key. Identify the equivalent query to the query 'SELECT * FROM Student WHERE Regno=19MID0021 AND Phone=9999999999;'",
+  "options": [
+    "Select * from student where regno=19MID0021 or phone=(select phone from student where phone=9999999999 order by phone);",
+    "Select * from student where regno like '19MID%' or phone=(select phone from student where phone=9999999999 order by phone);",
+    "Select * from student where regno=19MID0021 and phone in (9999999999,9999999998);",
+    "Select * from student where regno='19MID0021' AND phone=(select phone from student where phone=9999999999 order by phone);"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 103,
+  "q": "Consider that you are analyzing a large collection of fraudulent credit card transactions to discover if there are sub-types of these transactions. Which of the following learning methods best describes the given learning problem?",
+  "options": [
+    "Reinforcement Learning",
+    "Supervised Learning",
+    "Unsupervised Learning",
+    "Semi-supervised learning"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 104,
+  "q": "Consider the case of a non-negative counting semaphore S. This semaphore then completed 11 P operations and 5 V operations. What is the largest initial value of S for which at least one P(S) operation is blocked?",
+  "options": [
+    "7",
+    "6",
+    "5",
+    "4"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 105,
+  "q": "Consider the following operations performed on a stack of size 5: Push(a); Pop(); Push(b); Push(c); Pop(); Push(d); Pop(); Pop(); Push(e). Which of the following statements is correct?",
+  "options": [
+    "Underflow occurs",
+    "Overflow occurs",
+    "Error occurs",
+    "Stack operations are performed smoothly"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 106,
+  "q": "Consider the following processes, with the arrival time and the length of the CPU burst given in milliseconds. The scheduling algorithm used is preemptive shortest remaining time first. What is the average turnaround time of these processes?",
+  "options": [
+    "8.25",
+    "10.25",
+    "6.35",
+    "4.25"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 107,
+  "q": "Consider the following propositional variables and their intuitive meanings.\nr: 'It is raining'\nu: 'Joe brings his umbrella'\nw: 'Joe gets wet'\nSuppose a knowledge base contains only the following implications:\nr → u\nu → ¬w\n¬r → ¬w\nWhich of the following can be derived?",
+  "options": [
+    "It is raining",
+    "Joe gets wet",
+    "Joe never gets wet",
+    "Joe brings his umbrella"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 108,
+  "q": "Consider the following statements:\nI. 2^(n+1) = O(2^n)\nII. 2^(2n) = O(2^n)\nPick the correct choice.",
+  "options": [
+    "both are false",
+    "both are true",
+    "II is true I is false",
+    "I is true II is false"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 109,
+  "q": "Consider the following statements and answer the correct observations from the given options.\nStatement I: A histogram represents the frequencies of all x values with a series of vertically connected bars.\nStatement II: Both boxplots and histograms display the entire distribution of a numerical variable.",
+  "options": [
+    "Statement I is True and Statement II is False",
+    "Statement I is False and Statement II is True",
+    "Both Statement I and Statement II are True",
+    "Both Statement I and Statement II are False"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 110,
+  "q": "Consider the following two statements: S1: { 0^2n | n >= 1 } is a regular language. S2: { 0^m 0^n 0^(m+n) | m >= 1 and n >= 2} is a regular language. Which of the following statements is correct?",
+  "options": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Both S1 and S2 are correct",
+    "None of S1 and S2 is correct"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 111,
+  "q": "Consider the following vectors and find the MSE value.\nactual_values=[3,-0.5,2,7]\npredicted_values=[2.5,0.0,2,8]",
+  "options": [
+    "0.375",
+    "1",
+    "0.575",
+    "0.6"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 112,
+  "q": "Consider the regular expression",
+  "options": [
+    "all strings over {x,y} with substring yy (x+y)*y(x+y)*y(x+y)*",
+    "all strings over {x,y} with at most two y’s",
+    "all strings over {x,y} containing at least two y’s",
+    "all strings over {x,y} with substring xyy"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 113,
+  "q": "Consider the regular language L = (111 + 11111)*. The minimum number of states in any DFA accepting the language is",
+  "options": [
+    "3",
+    "5",
+    "8",
+    "9"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 114,
+  "q": "Consider the relation R(ABCDE): FD={A→B, B→C, C→D, D→E}. Find out the highest normal form",
+  "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 115,
+  "q": "Consider the table testable: Create table testable(A integer, B integer, primary key(A), unique(B), check(A between 1 and 10), check(B between 1 and 5)); How many data records/tuples at most can this table contain?",
+  "options": [
+    "10",
+    "5",
+    "15",
+    "50"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 116,
+  "q": "Consider the transactions T1,T2, and T3 and the schedules S1 and S2 given below. Which one of the following statements about the schedules is TRUE?",
+  "options": [
+    "Only S1 is conflict serializable",
+    "Only S2 is conflict serializable",
+    "Both S1 and S2 are conflict-serializable",
+    "Neither S1 nor S2 is conflict-serializable"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 117,
+  "q": "Consider the two-ply game tree given below and find the optimal path using Min-Max procedure.",
+  "options": [
+    "A-C-G-0",
+    "A-B-D-5",
+    "A-B-E-6",
+    "A-C-F-1"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 118,
+  "q": "Consider the virtual page reference string: 1,2,3,2,4,1,2,3,4,1 on a demand-paged virtual memory system running on a computer system that has main memory size of 3 page frames which are initially empty. Let LRU, FIFO and OPTIMAL denote the number of page faults under the corresponding page replacement policy. Then, what is page fault value of FIFO, OPTIMAL and LRU respectively?",
+  "options": [
+    "6,5,9",
+    "9,5,8",
+    "9,6,7",
+    "6,4,8"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 119,
+  "q": "Constrained by legal flow was considered in which maxflow algorithm?",
+  "options": [
+    "Simplex",
+    "Ford Fulkerson",
+    "Edmonds-karp",
+    "Push-relabel"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 120,
+  "q": "Correctly match the following pairs: 1. Interrupt processing 2. Belady’s anomaly 3. Disk scheduling 4. Timesharing",
+  "options": [
+    "1-b 2-d 3-a 4-c",
+    "1-c 2-d 3-a 4-b",
+    "1-d 2-c 3-b 4-a",
+    "1-c 2-b 3-d 4-a"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 121,
+  "q": "Correlation between two variables in a data frame df is determined by using",
+  "options": [
+    "cor(df)",
+    "correlation(df)",
+    "df.cor()",
+    "df.cor(df)"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 122,
+  "q": "Coupling and cohesion can be represented using a:",
+  "options": [
+    "Dependence matrix",
+    "SRS",
+    "Cause-effect graph",
+    "Structure chart"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 123,
+  "q": "Cyclomatic complexity of a flow graph G with n vertices and e edges is",
+  "options": [
+    "V(G)=e+n-2",
+    "V(G)=e-n+2",
+    "V(G)=e+n+2",
+    "V(G)=e-n-2"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 124,
+  "q": "Data has been collected on visitors' viewing habits at a bank's website. Which technique is used to identify pages commonly viewed during the same visit to the website?",
+  "options": [
+    "Clustering",
+    "Classification",
+    "Association Rules",
+    "Regression"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 125,
+  "q": "Data, information, and past experience combined together are termed as__________.",
+  "options": [
+    "Inference",
+    "Acquisition",
+    "Vision",
+    "Knowledge"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 126,
+  "q": "Definition of a language L with alphabet {a} is given as following. L= { a^nk | k > 0, and n is a positive integer constant} What is the minimum number of states needed in a DFA to recognize L?",
+  "options": [
+    "k+1",
+    "n+1",
+    "2^n+1",
+    "2^k+1"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 127,
+  "q": "During a write operation if the required block is not present in the cache then ______ occurs.",
+  "options": [
+    "Write miss",
+    "Write latency",
+    "Write hit",
+    "Write delay"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 128,
+  "q": "During the treatment of cancer patients, the doctor needs to be very careful about which patients need to give chemotherapy. Which metric we should use in order to decide the patients who should be given chemotherapy?",
+  "options": [
+    "Precision",
+    "Recall",
+    "Sensitivity",
+    "Accuracy"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 129,
+  "q": "Each foreign key refers to a…….. key in a relation.",
+  "options": [
+    "Primary Key",
+    "Unique Key",
+    "Composite Key",
+    "Candidate Key"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 130,
+  "q": "f(n)=O(g(n)) if and only if",
+  "options": [
+    "g(n)=Ω(f(n))",
+    "g(n)=ω(f(n))",
+    "g(n)=O(f(n))",
+    "g(n)=o(f(n))"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 131,
+  "q": "Figure out which is not a service of cloud Broker?",
+  "options": [
+    "Intermediation",
+    "Aggregation",
+    "Arbitrage",
+    "Auditing"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 132,
+  "q": "Find the distance from node A to node G using uniform cost search.",
+  "options": [
+    "14",
+    "8",
+    "11",
+    "7"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 133,
+  "q": "Find the output of the following code: x=1:7; x",
+  "options": [
+    "[1] 1234567x",
+    "[1] 1234567",
+    "warning",
+    "error"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 134,
+  "q": "Find the output of the following R code: v <- TRUE; print(class(v))",
+  "options": [
+    "logical",
+    "boolean",
+    "bool",
+    "character"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 135,
+  "q": "Find the output of the following R code: v <- 'TRUE'; print(class(v))",
+  "options": [
+    "logical",
+    "boolean",
+    "string",
+    "character"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 136,
+  "q": "Find the output of the following snippet: x <- 3; switch(6, 2+2, rnorm(5), mean(1:10))",
+  "options": [
+    "4",
+    "55",
+    "No output",
+    "1"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 137,
+  "q": "Finding the shortest path is a___________ problem",
+  "options": [
+    "Optimization",
+    "Decision",
+    "Hard",
+    "All of these"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 138,
+  "q": "Finite automata recognizes--------grammars",
+  "options": [
+    "type-1",
+    "type-2",
+    "type-3",
+    "type-0"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 139,
+  "q": "Following is the preview of the data frame df1: id month_name 1 1 jan 2 2 feb 3 3 mar",
+  "options": [
+    "[1] 'data.frame'",
+    "[1] 'id' 'month_name'",
+    "Trace the output of the function, 'names(df1)' [1]32",
+    "[1] 2 3"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 140,
+  "q": "For a software system under the single fault assumption, the total number of test cases in boundary value analysis for a problem with n inputs is:",
+  "options": [
+    "2n+1",
+    "4n+3",
+    "6n-2",
+    "4n+1"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 141,
+  "q": "For polynomial regression, which one of these structural assumptions is the one that most affects the trade-off between underfitting and overfitting:",
+  "options": [
+    "The polynomial degree",
+    "Whether we learnt the weights by matrix inversion or gradient descent",
+    "The assumed variance of the Gaussian noise",
+    "The use of a constant-term unit input"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 142,
+  "q": "For the following graph, find the distance between node B to node H using greedy best-first search algorithm. What is the path and its cost?",
+  "options": [
+    "B-A-F-H, 16",
+    "B-C-E-J-I-H, 18",
+    "B-C-E-I-H, 15",
+    "B-D-E-I-H, 17"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 143,
+  "q": "For the given diagram, the probability of S1 and S2 is 0.3 and the probability of S3 and S4 is 0.2. The action cost involved here is 20. The utility values of S1, S2, S3 and S4 are 70, 50, 80 and 90 respectively. What is the utility value of S0?",
+  "options": [
+    "50",
+    "70",
+    "90",
+    "10"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 144,
+  "q": "For the given diagram, what will be the utility value of the state S0?",
+  "options": [
+    "69",
+    "52",
+    "121",
+    "100"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 145,
+  "q": "For which of the following tasks, stack is not a suitable data structure?",
+  "options": [
+    "(b) and (d) [Breadth first search and Process scheduling]",
+    "(b) and (c) [Breadth first search and Implementing function calls]",
+    "(a) and (c) [Binary search in an array and Implementing function calls]",
+    "(c) and (d) [Implementing function calls and Process scheduling]"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 146,
+  "q": "From the following which will not return optimal solution?",
+  "options": [
+    "Dynamic Programming",
+    "Divide and Conquer",
+    "Branch and Bound",
+    "Approximation Algorithm"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 147,
+  "q": "Geospatial data visualization is used to:",
+  "options": [
+    "Represent data in a spatial context.",
+    "Represent data in a chronological context.",
+    "Represent data in a hierarchical context.",
+    "Represent data in a network context."
+  ],
+  "answer": 0
+},
+{
+  "qNo": 148,
+  "q": "Geospatial data visualization is useful for identifying:",
+  "options": [
+    "Key nodes in a network",
+    "Trends and patterns based on location.",
+    "Trends and patterns over time",
+    "The relationship between multiple variables"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 149,
+  "q": "Given an arbitrary non-deterministic finite automaton (NFA) with N states, the maximum number of states in an equivalent minimized DFA is at least:",
+  "options": [
+    "N^2",
+    "2^N",
+    "2N",
+    "N!"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 150,
+  "q": "Given the language L = {ab, aa, baa}, which of the following strings are in L*?",
+  "options": [
+    "abaabaaabaa, aaaabaaaa, baaaaabaaaab",
+    "aaaabaaaa, baaaaabaaaab, baaaaabaa",
+    "abaabaaabaa, aaaabaaaa, baaaaabaa",
+    "abaabaaabaa, baaaaabaa, abaabaaabaa"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 151,
+  "q": "Given the relations employee(name, salary, deptno) and department(deptno, deptname, address), which of the following queries cannot be expressed using the basic relational algebra operations (U,-, ×, π, σ, ρ)?",
+  "options": [
+    "Department address of every employee",
+    "Employees whose name is the same as their department name",
+    "The sum of all employees’ salaries",
+    "All employees of a given department"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 152,
+  "q": "Given two statements: I. Insertion of an element should be done at the last node in a circular list II. Deletion of an element should be done at the last node of the circular list. Which of the following is true?",
+  "options": [
+    "Both statements are true",
+    "Both statements are false",
+    "I is true and II is false",
+    "I is false and II is true"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 153,
+  "q": "Google Assistant is the example of _________.",
+  "options": [
+    "General AI",
+    "Narrow AI",
+    "Super AI",
+    "Actuator"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 154,
+  "q": "Hamiltonian cycle is an example of__________",
+  "options": [
+    "NP",
+    "P",
+    "NP-Complete",
+    "NP-Hard"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 155,
+  "q": "Heuristic function h(n) is the ______.",
+  "options": [
+    "Lowest path cost",
+    "Cheapest path from root to goal node",
+    "Average path cost",
+    "Estimated cost of cheapest path from root to goal node"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 156,
+  "q": "High speed adaptation of waterfall model in which rapid development is achieved by using a component-based construction approach is",
+  "options": [
+    "RAD model",
+    "Incremental process model",
+    "Evolutionary process model",
+    "Spiral model"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 157,
+  "q": "Histograms, pie charts, and frequency polygons are the types of:",
+  "options": [
+    "Two-dimension diagram",
+    "Cumulative diagram",
+    "Dispersion diagram",
+    "One-dimension diagram"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 158,
+  "q": "How can you effectively visualize a comparison between two or more sets of data?",
+  "options": [
+    "Stacked bar graphs",
+    "Grouped bar graphs",
+    "Dual-axis charts",
+    "Scatterplots"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 159,
+  "q": "How can you show the relationship between two continuous variables in a 3D space?",
+  "options": [
+    "3D scatter plots",
+    "3D bar graphs",
+    "3D line graphs",
+    "3D pie charts"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 160,
+  "q": "How do you set a title for a plot using matplotlib library?",
+  "options": [
+    "plt.set.title('Title')",
+    "plt.title('Title')",
+    "plt.Title('Title')",
+    "plt.set_title('Title')"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 161,
+  "q": "How does Fog computing differ from cloud computing?",
+  "options": [
+    "It eliminates the need of Cloud",
+    "It decentralizes the Cloud",
+    "It relies on the strong cloud",
+    "No difference"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 162,
+  "q": "How does fog computing reduce latency and the resources necessary to transport data for processing?",
+  "options": [
+    "By allowing data to be processed where it is being used",
+    "By moving data to the cloud more quickly for processing",
+    "By positioning the cloud closer to the data access point",
+    "By creating a new cloud that creates faster processing"
+  ],
+  "answer": 0
+},
+{
+  "qNo": 163,
+  "q": "How does the state of the process is described in Hidden Markov Model?",
+  "options": [
+    "Literal",
+    "Single random variable",
+    "Single discrete random variable",
+    "Number"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 164,
+  "q": "How many coefficients do you need to estimate in a simple linear regression model (One independent variable)?",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 165,
+  "q": "How many logical connectives are there in artificial intelligence?",
+  "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "answer": 3
+},
+{
+  "qNo": 166,
+  "q": "How many PUSH and POP operations will be needed to evaluate the following expression by reverse polish notation in a stack machine (A∗B)+(C∗D/E)?",
+  "options": [
+    "4 PUSH and 3 POP operations",
+    "5 PUSH and 4 POP operations",
+    "6 PUSH and 2 POP operations",
+    "5 PUSH and 3 POP operations"
+  ],
+  "answer": 1
+},
+{
+  "qNo": 167,
+  "q": "How many security accounts per client is provided by Microsoft?",
+  "options": [
+    "1",
+    "3",
+    "5",
+    "7"
+  ],
+  "answer": 2
+},
+{
+  "qNo": 168,
+  "q": "How many two-state finite automata can be drawn over alphabet {0,1} which accepts (0+1)*?",
+  "options": [
+    "12",
+    "12",
+    "16",
+    "60"
+  ],
+  "answer": 2
+},
+
+
+
+
+
+
+
+
+
+
+];
+
+
+    const quizDiv = document.getElementById("quiz");
+
+    // Render questions
+    questions.forEach((qObj, index) => {
+      const qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      const qText = document.createElement("h3");
+      qText.innerText = `${index + 1}. ${qObj.q}`;
+      qBox.appendChild(qText);
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+
+      qObj.options.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q${index}`;
+        input.value = i;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(opt));
+        optionsDiv.appendChild(label);
+      });
+
+      const resultDiv = document.createElement("div");
+      resultDiv.className = "result";
+      resultDiv.id = `result${index}`;
+
+      qBox.appendChild(optionsDiv);
+      qBox.appendChild(resultDiv);
+      quizDiv.appendChild(qBox);
+    });
+
+    // Check all answers at once
+    function checkAll() {
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach((qObj, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const resultDiv = document.getElementById(`result${index}`);
+        if (!selected) {
+          resultDiv.innerHTML = "Not Attempted!";
+          resultDiv.className = "result wrong";
+          wrong++;
+          return;
+        }
+        if (parseInt(selected.value) === qObj.answer) {
+          resultDiv.innerHTML = "✅ Correct";
+          resultDiv.className = "result correct";
+          correct++;
+        } else {
+          resultDiv.innerHTML = "❌ Wrong (Correct Answer: " + qObj.options[qObj.answer] + ")";
+          resultDiv.className = "result wrong";
+          wrong++;
+        }
+      });
+
+      document.getElementById("summary").innerHTML = 
+        `You got ${correct} correct and ${wrong} wrong out of ${questions.length}`;
+    }
+  </script>
+</body>
+</html>
